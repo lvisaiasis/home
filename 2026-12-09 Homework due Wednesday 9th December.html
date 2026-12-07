@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sparx Maths — Bookwork Record (Due 2026-12-09)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.14);
+      --amber: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .title-block h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .meta {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .meta span strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .progress-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+    }
+
+    .task-section {
+      margin-bottom: 24px;
+    }
+
+    .task-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .task-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .cards {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+
+    .card.done {
+      opacity: 0.62;
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .code-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      min-width: 44px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .question {
+      font-size: 0.98rem;
+      font-weight: 500;
+      flex: 1;
+      padding-top: 2px;
+    }
+
+    .check-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+
+    .check-wrap input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .details {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 16px;
+      font-size: 0.9rem;
+    }
+
+    .detail-box {
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+
+    .detail-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+
+    .answer-val {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .box-val {
+      color: var(--amber);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+    }
+
+    .working-val {
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.88em;
+      line-height: 1.15;
+    }
+
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 1px;
+    }
+
+    .frac .den {
+      padding: 1px 4px 0;
+    }
+
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+        padding: 0;
+      }
+      .controls, .check-wrap {
+        display: none;
+      }
+      header, .card, .detail-box {
+        background: #fff;
+        border-color: #ccc;
+        color: #111;
+      }
+      .card.done {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-block">
+        <h1>Sparx Maths — Bookwork Record</h1>
+        <div class="meta">
+          <span>Homework: <strong>Homework due Wednesday 9th December</strong></span>
+          <span>Due: <strong>2026-12-09</strong></span>
+          <span>Student: <strong>Amber Felton</strong></span>
+        </div>
+      </div>
+      <div class="progress-pill" id="progressPill">0 / 25 Done</div>
+    </header>
+
+    <div class="controls">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search by code (e.g. 3B), topic, or answer..."
+      />
+      <button class="btn" id="toggleDoneBtn">Hide Completed</button>
+      <button class="btn" onclick="window.print()">Print</button>
+    </div>
+
+    <main id="app"></main>
+  </div>
+
+  <script>
+    const TASKS = [
+      {
+        task: "Task 1",
+        items: [
+          {
+            code: "1A",
+            question: "Fully simplify 6 + 4r + 2 - 9r",
+            answer: "8 - 5r",
+            working: "6 + 2 = 8, 4r - 9r = -5r",
+            box: '"8 - 5r"'
+          },
+          {
+            code: "1B",
+            question: "ABCD parallelogram, coordinates of D. A(-11, 21), B(-14, 28), C(6, 24)",
+            answer: "D = (9, 17)",
+            working: "D = A + C - B = (-11 + 6 + 14, 21 + 24 - 28) = (9, 17)",
+            box: "x = 9, y = 17"
+          },
+          {
+            code: "1C",
+            question: "DEFGH has a vertical line of symmetry, work out coordinates of D and H. E(7, 10), F(11, 8), G(12, 0).",
+            answer: "D = (3, 8), H = (2, 0)",
+            working: "Line of symmetry through top vertex E at x = 7; D mirrors F(11, 8) → (3, 8), H mirrors G(12, 0) → (2, 0)",
+            box: "Dx = 3, Dy = 8, Hx = 2, Hy = 0"
+          },
+          {
+            code: "1D",
+            question: "Fully simplify 8a + 7d - 3a + 2v - 5d + 4v",
+            answer: "5a + 2d + 6v",
+            working: "a: 8 - 3 = 5a, d: 7 - 5 = 2d, v: 2 + 4 = 6v",
+            box: '"5 a + 2 d + 6 v"'
+          },
+          {
+            code: "1E",
+            question: "Fully simplify 5x<sup>2</sup> + 7x - 2x<sup>2</sup> + 9y + 8y<sup>2</sup> - 3x",
+            answer: "3x<sup>2</sup> + 8y<sup>2</sup> + 4x + 9y",
+            working: "x<sup>2</sup>: 5 - 2 = 3, x: 7 - 3 = 4, y: 9y, y<sup>2</sup>: 8",
+            box: '"3 x 2 + 8 y 2 + 4 x + 9 y"'
+          }
+        ]
+      },
+      {
+        task: "Task 2",
+        items: [
+          {
+            code: "2A",
+            question: 'Fully simplify <span class="frac"><span class="num">3f<sup>3</sup></span><span class="den">12f<sup>18</sup></span></span>',
+            answer: '<span class="frac"><span class="num">1</span><span class="den">4f<sup>15</sup></span></span>',
+            working: '<span class="frac"><span class="num">3</span><span class="den">12</span></span> = <span class="frac"><span class="num">1</span><span class="den">4</span></span>, f<sup>3 − 18</sup> = f<sup>−15</sup> = <span class="frac"><span class="num">1</span><span class="den">f<sup>15</sup></span></span>',
+            box: '"1 4 f 15"'
+          },
+          {
+            code: "2B",
+            question: "Fully simplify 7p + 4 - 3p - 6",
+            answer: "4p - 2",
+            working: "7p - 3p = 4p, 4 - 6 = -2",
+            box: '"4 p − 2"'
+          },
+          {
+            code: "2C",
+            question: "T and V are diagonally opposite vertices of a square; work out U and W. Figure: T(0, -3), V(7, 4).",
+            answer: "U = (0, 4), W = (7, -3)",
+            working: "Square is 7×7 (drawn to scale); T bottom-left (0, -3), V top-right (7, 4), so U top-left (0, 4) and W bottom-right (7, -3)",
+            box: "Ux = 0, Uy = 4, Wx = 7, Wy = -3"
+          },
+          {
+            code: "2D",
+            question: "Three points marked on a grid; work out a fourth point so the four points form a kite. Points (-2, 4), (1, 2), (-2, -5).",
+            answer: "(-5, 2)",
+            working: "Kite with line of symmetry x = -2 through (-2, 4) and (-2, -5); the fourth vertex mirrors (1, 2) across x = -2 giving (-5, 2)",
+            box: "x = -5, y = 2"
+          },
+          {
+            code: "2E",
+            question: "Box has 12 purple, 8 white, 16 blue marbles; ratio in simplest form",
+            answer: "3 : 2 : 4",
+            working: "12 : 8 : 16 divide by 4 = 3 : 2 : 4",
+            box: "3, 2, 4"
+          }
+        ]
+      },
+      {
+        task: "Task 3",
+        items: [
+          {
+            code: "3A",
+            question: "Equivalent ratio: A : 6 : 7 = 8 : 24 : B",
+            answer: "A = 2, B = 28",
+            working: "24 / 6 = 4, so scale factor 4; 8 = 4 × A → A = 2; B = 4 × 7 = 28",
+            box: "A = 2, B = 28"
+          },
+          {
+            code: "3B",
+            question: 'Pond has 50 fish, 15 are tench; <span class="frac"><span class="num">1</span><span class="den">5</span></span> of the fish that are not tench are minnows, the rest are goldfish. Ratio tench : minnows : goldfish',
+            answer: "15 : 7 : 28",
+            working: 'Not tench = 50 - 15 = 35; minnows = <span class="frac"><span class="num">1</span><span class="den">5</span></span> × 35 = 7; goldfish = 35 - 7 = 28 → 15 : 7 : 28 (already simplest)',
+            box: "15, 7, 28"
+          },
+          {
+            code: "3C",
+            question: "Sculpture made from 2 kg of glass and 500 g of cardboard. Ratio glass : cardboard",
+            answer: "4 : 1",
+            working: "2 kg = 2000 g; 2000 : 500 = 4 : 1",
+            box: "4, 1"
+          },
+          {
+            code: "3D",
+            question: "Pole painted grey, red, blue (figure labels: grey 0.8 m, red 1.8 m, blue 0.6 m). Ratio grey : red : blue in simplest form",
+            answer: "4 : 9 : 3",
+            working: "0.8 : 1.8 : 0.6 × 10 = 8 : 18 : 6, divide by 2 = 4 : 9 : 3",
+            box: "4, 9, 3"
+          },
+          {
+            code: "3E",
+            question: "2016 Paralympic medal table (gold/silver/bronze): Cuba 8-1-6, Malaysia 3-0-1, Belarus 8-0-2, Spain 9-14-8. Ratio gold : silver : bronze for Belarus",
+            answer: "4 : 0 : 1",
+            working: "Belarus 8 : 0 : 2, divide by 2 = 4 : 0 : 1",
+            box: "4, 0, 1"
+          }
+        ]
+      },
+      {
+        task: "Task 4",
+        items: [
+          {
+            code: "4A",
+            question: "Bar chart: meals sold by a restaurant (stacked bars, green = salad, blue = curry). Ratio curries : salads on Thursday",
+            answer: "2 : 3",
+            working: "Thu salad = 12, curry = 8 → 8 : 12 = 2 : 3",
+            box: "2, 3"
+          },
+          {
+            code: "4B",
+            question: "Line graph: distance travelled by Ava and Mia in a running race. Ratio of Ava's distance in first 50 s to Mia's in first 50 s",
+            answer: "4 : 3",
+            working: "At 50 s Ava = 160 m, Mia = 120 m → 160 : 120 = 4 : 3",
+            box: "4, 3"
+          },
+          {
+            code: "4C",
+            question: "Ratio of skirts to dresses is 8 : 7; 32 skirts. How many dresses?",
+            answer: "28",
+            working: "32 / 8 = 4 per part; dresses = 4 × 7 = 28",
+            box: "28"
+          },
+          {
+            code: "4D",
+            question: "Screen width : height = 4 : 3, height 24 cm. Width?",
+            answer: "32 cm",
+            working: "24 / 3 = 8 per part; width = 8 × 4 = 32",
+            box: "32"
+          },
+          {
+            code: "4E",
+            question: "7 boys; boys : girls = 1 : 2. Total boys and girls?",
+            answer: "21",
+            working: "1 part = 7, girls = 14, total = 21",
+            box: "21"
+          }
+        ]
+      },
+      {
+        task: "Task 5",
+        items: [
+          {
+            code: "5A",
+            question: "Pet shop sells only dogs and cats; dogs : cats = 3 : 4; 12 dogs. Total animals?",
+            answer: "28",
+            working: "12 / 3 = 4 per part; cats = 4 × 4 = 16; total = 12 + 16 = 28",
+            box: "28"
+          },
+          {
+            code: "5B",
+            question: "Ducks : leeches : toads = 2 : 3 : 4; 15 leeches. How many toads?",
+            answer: "20",
+            working: "15 / 3 = 5 per part; toads = 5 × 4 = 20",
+            box: "20"
+          },
+          {
+            code: "5C",
+            question: "Bicycles : motorbikes : cars = 2 : 5 : 9; 6 bicycles. Total vehicles?",
+            answer: "48",
+            working: "6 / 2 = 3 per part; total parts = 2 + 5 + 9 = 16; 3 × 16 = 48",
+            box: "48"
+          },
+          {
+            code: "5D",
+            question: "Teachers : Year 8 : Year 9 = 1 : 4 : 5; 35 Year 9 students. How many Year 8?",
+            answer: "28",
+            working: "35 / 5 = 7 per part; Year 8 = 7 × 4 = 28",
+            box: "28"
+          },
+          {
+            code: "5E",
+            question: "Screenwash mixing: winter = 1 part screenwash to 4 parts water; 150 ml screenwash. Water needed in winter?",
+            answer: "600 ml",
+            working: "150 × 4 = 600",
+            box: "600"
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "sparx_bookwork_2026_12_09_done";
+    let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let hideDone = false;
+
+    const app = document.getElementById("app");
+    const searchInput = document.getElementById("searchInput");
+    const toggleDoneBtn = document.getElementById("toggleDoneBtn");
+    const progressPill = document.getElementById("progressPill");
+
+    const totalItems = TASKS.reduce((acc, t) => acc + t.items.length, 0);
+
+    function updateProgress() {
+      progressPill.textContent = `${doneSet.size} / ${totalItems} Done`;
+    }
+
+    function saveDone() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+      updateProgress();
+    }
+
+    function render() {
+      const query = searchInput.value.trim().toLowerCase();
+      app.innerHTML = "";
+
+      TASKS.forEach(group => {
+        const filtered = group.items.filter(item => {
+          const isDone = doneSet.has(item.code);
+          if (hideDone && isDone) return false;
+          if (!query) return true;
+          return (
+            item.code.toLowerCase().includes(query) ||
+            item.question.toLowerCase().includes(query) ||
+            item.answer.toLowerCase().includes(query) ||
+            item.working.toLowerCase().includes(query)
+          );
+        });
+
+        if (filtered.length === 0) return;
+
+        const section = document.createElement("section");
+        section.className = "task-section";
+
+        const header = document.createElement("div");
+        header.className = "task-header";
+        header.innerHTML = `<h2>${group.task}</h2>`;
+        section.appendChild(header);
+
+        const cards = document.createElement("div");
+        cards.className = "cards";
+
+        filtered.forEach(item => {
+          const isDone = doneSet.has(item.code);
+          const card = document.createElement("article");
+          card.className = `card${isDone ? " done" : ""}`;
+
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="code-badge">${item.code}</div>
+              <div class="question">${item.question}</div>
+              <label class="check-wrap">
+                <input type="checkbox" ${isDone ? "checked" : ""} data-code="${item.code}" />
+                Done
+              </label>
+            </div>
+            <div class="details">
+              <div class="detail-box">
+                <div class="detail-label">Answer</div>
+                <div class="answer-val">${item.answer}</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Working</div>
+                <div class="working-val">${item.working}</div>
+              </div>
+              <div class="detail-box">
+                <div class="detail-label">Box Entry</div>
+                <div class="box-val">${item.box}</div>
+              </div>
+            </div>
+          `;
+
+          const checkbox = card.querySelector("input[type='checkbox']");
+          checkbox.addEventListener("change", (e) => {
+            if (e.target.checked) {
+              doneSet.add(item.code);
+            } else {
+              doneSet.delete(item.code);
+            }
+            saveDone();
+            render();
+          });
+
+          cards.appendChild(card);
+        });
+
+        section.appendChild(cards);
+        app.appendChild(section);
+      });
+
+      updateProgress();
+    }
+
+    searchInput.addEventListener("input", render);
+    toggleDoneBtn.addEventListener("click", () => {
+      hideDone = !hideDone;
+      toggleDoneBtn.textContent = hideDone ? "Show Completed" : "Hide Completed";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
