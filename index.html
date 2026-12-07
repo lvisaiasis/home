@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sparx Maths — Answers</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #4ade80;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--muted);
+    }
+
+    .task-group {
+      margin-bottom: 18px;
+    }
+
+    .task-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      padding-left: 4px;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .code {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent);
+      min-width: 32px;
+    }
+
+    .answer {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--green);
+      flex: 1;
+    }
+
+    .chevron {
+      color: var(--muted);
+      font-size: 0.8rem;
+      transition: transform 0.15s;
+    }
+
+    details[open] .chevron {
+      transform: rotate(90deg);
+    }
+
+    .more {
+      border-top: 1px solid var(--border);
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .more strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.85em;
+      line-height: 1.1;
+    }
+
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 3px 1px;
+    }
+
+    .frac .den {
+      padding: 1px 3px 0;
+    }
+
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Sparx Maths — Due 2026-12-09</h1>
+    <div id="app"></div>
+  </div>
+
+  <script>
+    const TASKS = [
+      {
+        task: "Task 1",
+        items: [
+          { code: "1A", answer: "8 - 5r", question: "Fully simplify 6 + 4r + 2 - 9r", working: "6 + 2 = 8, 4r - 9r = -5r", box: '"8 - 5r"' },
+          { code: "1B", answer: "D = (9, 17)", question: "ABCD parallelogram, coordinates of D. A(-11, 21), B(-14, 28), C(6, 24)", working: "D = A + C - B = (-11 + 6 + 14, 21 + 24 - 28) = (9, 17)", box: "x = 9, y = 17" },
+          { code: "1C", answer: "D = (3, 8), H = (2, 0)", question: "DEFGH has a vertical line of symmetry, work out coordinates of D and H. E(7, 10), F(11, 8), G(12, 0).", working: "Line of symmetry x = 7; D mirrors F(11, 8) → (3, 8), H mirrors G(12, 0) → (2, 0)", box: "Dx = 3, Dy = 8, Hx = 2, Hy = 0" },
+          { code: "1D", answer: "5a + 2d + 6v", question: "Fully simplify 8a + 7d - 3a + 2v - 5d + 4v", working: "a: 8 - 3 = 5a, d: 7 - 5 = 2d, v: 2 + 4 = 6v", box: '"5 a + 2 d + 6 v"' },
+          { code: "1E", answer: "3x<sup>2</sup> + 8y<sup>2</sup> + 4x + 9y", question: "Fully simplify 5x<sup>2</sup> + 7x - 2x<sup>2</sup> + 9y + 8y<sup>2</sup> - 3x", working: "x<sup>2</sup>: 5 - 2 = 3, x: 7 - 3 = 4, y: 9y, y<sup>2</sup>: 8", box: '"3 x 2 + 8 y 2 + 4 x + 9 y"' }
+        ]
+      },
+      {
+        task: "Task 2",
+        items: [
+          { code: "2A", answer: `<span class="frac"><span class="num">1</span><span class="den">4f<sup>15</sup></span></span>`, question: `Fully simplify <span class="frac"><span class="num">3f<sup>3</sup></span><span class="den">12f<sup>18</sup></span></span>`, working: "3/12 = 1/4, f<sup>3 - 18</sup> = f<sup>-15</sup>", box: '"1 4 f 15"' },
+          { code: "2B", answer: "4p - 2", question: "Fully simplify 7p + 4 - 3p - 6", working: "7p - 3p = 4p, 4 - 6 = -2", box: '"4 p − 2"' },
+          { code: "2C", answer: "U = (0, 4), W = (7, -3)", question: "T and V are diagonally opposite vertices of a square; work out U and W. T(0, -3), V(7, 4).", working: "7×7 square; U top-left (0, 4), W bottom-right (7, -3)", box: "Ux = 0, Uy = 4, Wx = 7, Wy = -3" },
+          { code: "2D", answer: "(-5, 2)", question: "Three points marked on a grid: (-2, 4), (1, 2), (-2, -5). Fourth point to form a kite?", working: "Line of symmetry x = -2; (1, 2) mirrors to (-5, 2)", box: "x = -5, y = 2" },
+          { code: "2E", answer: "3 : 2 : 4", question: "Box has 12 purple, 8 white, 16 blue marbles; ratio in simplest form", working: "12 : 8 : 16 ÷ 4 = 3 : 2 : 4", box: "3, 2, 4" }
+        ]
+      },
+      {
+        task: "Task 3",
+        items: [
+          { code: "3A", answer: "A = 2, B = 28", question: "Equivalent ratio: A : 6 : 7 = 8 : 24 : B", working: "24 / 6 = 4 (scale factor); A = 8 / 4 = 2, B = 4 × 7 = 28", box: "A = 2, B = 28" },
+          { code: "3B", answer: "15 : 7 : 28", question: "50 fish, 15 tench; 1/5 of non-tench are minnows, rest goldfish. Ratio tench : minnows : goldfish", working: "Non-tench = 35; minnows = 7; goldfish = 28 → 15 : 7 : 28", box: "15, 7, 28" },
+          { code: "3C", answer: "4 : 1", question: "2 kg of glass and 500 g of cardboard. Ratio glass : cardboard", working: "2000 g : 500 g = 4 : 1", box: "4, 1" },
+          { code: "3D", answer: "4 : 9 : 3", question: "Pole: grey 0.8 m, red 1.8 m, blue 0.6 m. Ratio grey : red : blue", working: "8 : 18 : 6 ÷ 2 = 4 : 9 : 3", box: "4, 9, 3" },
+          { code: "3E", answer: "4 : 0 : 1", question: "2016 Paralympic medal table for Belarus: 8 gold, 0 silver, 2 bronze", working: "8 : 0 : 2 ÷ 2 = 4 : 0 : 1", box: "4, 0, 1" }
+        ]
+      },
+      {
+        task: "Task 4",
+        items: [
+          { code: "4A", answer: "2 : 3", question: "Bar chart: ratio curries : salads on Thursday", working: "Thu salad = 12, curry = 8 → 8 : 12 = 2 : 3", box: "2, 3" },
+          { code: "4B", answer: "4 : 3", question: "Line graph: ratio of Ava's distance to Mia's in first 50 s", working: "Ava = 160 m, Mia = 120 m → 160 : 120 = 4 : 3", box: "4, 3" },
+          { code: "4C", answer: "28", question: "Ratio of skirts to dresses is 8 : 7; 32 skirts. How many dresses?", working: "32 / 8 = 4 per part; 4 × 7 = 28", box: "28" },
+          { code: "4D", answer: "32 cm", question: "Screen width : height = 4 : 3, height 24 cm. Width?", working: "24 / 3 = 8 per part; 8 × 4 = 32", box: "32" },
+          { code: "4E", answer: "21", question: "7 boys; boys : girls = 1 : 2. Total boys and girls?", working: "1 part = 7, girls = 14, total = 21", box: "21" }
+        ]
+      },
+      {
+        task: "Task 5",
+        items: [
+          { code: "5A", answer: "28", question: "Dogs : cats = 3 : 4; 12 dogs. Total animals?", working: "12 / 3 = 4 per part; cats = 16; total = 28", box: "28" },
+          { code: "5B", answer: "20", question: "Ducks : leeches : toads = 2 : 3 : 4; 15 leeches. How many toads?", working: "15 / 3 = 5 per part; toads = 5 × 4 = 20", box: "20" },
+          { code: "5C", answer: "48", question: "Bicycles : motorbikes : cars = 2 : 5 : 9; 6 bicycles. Total vehicles?", working: "6 / 2 = 3 per part; 3 × (2 + 5 + 9) = 48", box: "48" },
+          { code: "5D", answer: "28", question: "Teachers : Year 8 : Year 9 = 1 : 4 : 5; 35 Year 9 students. How many Year 8?", working: "35 / 5 = 7 per part; Year 8 = 7 × 4 = 28", box: "28" },
+          { code: "5E", answer: "600 ml", question: "Winter screenwash: 1 part screenwash to 4 parts water; 150 ml screenwash. Water needed?", working: "150 × 4 = 600", box: "600" }
+        ]
+      }
+    ];
+
+    const app = document.getElementById("app");
+
+    TASKS.forEach(group => {
+      const section = document.createElement("div");
+      section.className = "task-group";
+      section.innerHTML = `<div class="task-title">${group.task}</div>`;
+
+      const list = document.createElement("div");
+      list.className = "list";
+
+      group.items.forEach(item => {
+        const el = document.createElement("details");
+        el.innerHTML = `
+          <summary>
+            <span class="code">${item.code}</span>
+            <span class="answer">${item.answer}</span>
+            <span class="chevron">▸</span>
+          </summary>
+          <div class="more">
+            <div><strong>Question:</strong> ${item.question}</div>
+            <div><strong>Working:</strong> ${item.working}</div>
+            <div><strong>Box:</strong> ${item.box}</div>
+          </div>
+        `;
+        list.appendChild(el);
+      });
+
+      section.appendChild(list);
+      app.appendChild(section);
+    });
+  </script>
+</body>
+</html>
